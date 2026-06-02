@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    button{
+        padding: 10px;
+        background-color: rgb(43, 47, 99);
+        color: white;
+        max-width: fit-content ;
+    }
+    .main{
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        border: 2px solid black;
+        padding: 10px;
+        flex: 1;
+    }
+    .output_layer{
+        border: 2px solid black;
+        margin-top: 10px;
+        padding: 10px;
+        text-align: center;
+        flex: 1;
+    }
+    #output{
+        text-align: center;
+        border: 2px solid black;
+        margin-top: 10px;
+        padding: 10px;
+        height: 100px;
+        align-content: center;
+    }
+    body{
+        display: flex;
+        margin: 0;
+        border: 5px solid black;
+        box-sizing: border-box;
+        min-height: 100vh;
+        padding: 50px;
+        background-color: bisque;
+    }
+    .con{
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    #name{
+        text-align: center;
+    }
+    /* Hover */
+    button:hover{
+        background-color: rgb(87, 236, 126);
+        color: rgb(65, 65, 67);
+    }
+    /* Responsiveness */
+    @media only screen and (max-width: 600px) {
+        .main{
+            display: flex;
+            flex-direction: column;
+            flex: auto;
+        }
+    }
+
+</style>
+</head>
+<body>
+    <div class = "con">
+        <!-- Name -->
+        <h1 id="name">Johanna Rose M. Magcalas</h1>
+        <div class="main">
+            <!-- These buttons functions as what specified in their name -->
+            <div class="first">
+                <button onclick="sayHello()">Say Hello</button>
+            </div>
+            <div class="second">
+                <button onclick="changeColor()">Change Color</button>
+            </div>
+            <div class="third">
+                <button onclick="showMessage()">Show Message</button>
+            </div>
+            <div class="fourth">
+                <button onclick="askName()">Ask Name</button>
+            </div>
+            <div class="fifth">
+                <button onclick="sayGoodbye()">Say Goodbye</button>
+            </div>
+            <br>
+        </div>
+        <!-- The purpose of this is to have a specific place where the output is displayed -->
+        <div class="output_layer">
+                <p><strong>OUTPUT</strong></p>
+                <p id="output"></p>
+        </div>
+        </div>
+    </div>
+    <script>
+        // this variable specify the color of the bg stored in color list every click.
+        let colorIndex = 0 
+        // button 1
+        function sayHello() {
+            let greetings = document.getElementById("output")
+            greetings.innerHTML= "Hello! Welcome to my page!"
+        }
+        // button 2
+        function changeColor() {
+            const color = ["blue", "green", "red", "yellow", "gray"]
+            document.body.style.backgroundColor = color[colorIndex]
+            colorIndex = (colorIndex + 1) % color.length //it  will increment here every click
+        }
+        // button 3
+        function showMessage(){
+            alert("Hi! Be Safe!")
+        }
+        // button 4
+        function askName(){
+            let qu = prompt("Hi! What's your name?")
+            let ques = document.getElementById("output")
+            ques.innerHTML = "Hi, "+ qu + "! "+"Welcome!"
+        }
+        // button 5
+        function sayGoodbye() {
+            let adios = document.getElementById("output")
+            adios.innerHTML= "Goodbye! Thanks for visiting!"
+        }
+    </script>
+</body>
+</html>

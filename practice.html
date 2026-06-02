@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="hello()">Click Me</button>
+    <p id="yow">Hello Earth</p>
+    <div>
+        <button onclick="thisform()">Click this to reveal form</button>
+        <input type="text" name="" id="textbox">
+    </div>
+    <script>
+        function hello(){
+            document.getElementById("yow").innerHTML = "Hello World"
+        }
+        function thisform(){
+           let textbox = document.getElementById("textbox")
+           textbox.style.color = "red";
+           textbox.style.backgroundColor = 'yellow';
+           textbox.innerHTML = "HIHELLO";
+        }
+
+    </script>
+</body>
+</html>
